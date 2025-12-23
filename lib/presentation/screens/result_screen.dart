@@ -80,14 +80,12 @@ class _ResultScreenContentState extends State<_ResultScreenContent> with SingleT
     return Consumer<ResultViewModel>(
       builder: (context, viewModel, child) {
         if (viewModel.extractedText != _textController.text && !viewModel.isProcessing) {
-           if (_textController.text.isEmpty && viewModel.extractedText.isNotEmpty) {
-             _textController.text = viewModel.extractedText;
-           }
+           _textController.text = viewModel.extractedText;
+           _textController.selection = TextSelection.collapsed(offset: _textController.text.length);
         }
 
         return Scaffold(
-          appBar: AppBar(
-            // APP BAR (Barre du haut) :
+            // APP BAR (Barre du haut)
             appBar: AppBar(
               title: const Text('Résultat'),
               // ONGLETS (TABS) :

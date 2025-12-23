@@ -8,7 +8,7 @@ class OCRRecord {
   final DateTime date;
   final String type; // 'OCR' or 'QR'
 
-  OCRRecord({
+  OCRRecord({ 
     this.id,
     this.imagePath,
     required this.extractedText,
